@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>הסיפור שמאחורי כל עוגה — העוגות של עומרי</title>
+    <meta name="description" content="הכירו את עומרי, האיש שמאחורי העוגות המדהימות. תשוקה לאפייה, חומרי גלם איכותיים וייחודיים, ואהבה אמיתית למתוקים — כל זה מתחבר ליצירות קונדיטוריה שלא תשכחו לעולם.">
+    <meta name="keywords" content="אודות העוגות של עומרי, קונדיטור מקצועי, מאפייה אישית, סיפור המותג">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: 'b6bc45ed-7bc6-483c-86c3-508fcf7d8b91',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+    <meta property="og:title" content="הסיפור שמאחורי כל עוגה — העוגות של עומרי">
+    <meta property="og:description" content="הכירו את עומרי, האיש שמאחורי העוגות המדהימות. תשוקה לאפייה, חומרי גלם איכותיים וייחודיים, ואהבה אמיתית למתוקים — כל זה מתחבר ליצירות קונדיטוריה שלא תשכחו לעולם.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="הסיפור שמאחורי כל עוגה — העוגות של עומרי">
+    <meta name="twitter:description" content="הכירו את עומרי, האיש שמאחורי העוגות המדהימות. תשוקה לאפייה, חומרי גלם איכותיים וייחודיים, ואהבה אמיתית למתוקים — כל זה מתחבר ליצירות קונדיטוריה שלא תשכחו לעולם.">
+    <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .skip-link { position: absolute; top: 0; left: 0; transform: translateY(-200%); padding: 12px 18px; background: var(--bg-dark, #1a1a1a); color: var(--text-light, #fff); font-weight: 600; border-radius: 0 0 8px 0; z-index: 10000; }
+    .skip-link:focus { transform: none; outline: 2px solid var(--ring, #fff); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 3px; }
+  </style>
+
+
+  
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: var(--text-dark, #333) !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+      [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 10px !important; padding-right: 28px !important; }
+      .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus (exclude catalog sub-menus that use <a> children instead of <li>) */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))):not(:has(> a)), .sub-menu:not(:has(li)):not(:has(> a)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .navbar .sub-menu.mobile-expanded, .nav-menu .sub-menu.mobile-expanded, #navMenu .sub-menu.mobile-expanded { max-height: none !important; overflow-y: visible !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; position: relative !important; min-height: 44px !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; min-width: 0 !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; min-width: 0 !important; padding: 0 !important; line-height: inherit !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu, .navbar li:has(.sub-menu) > .sub-menu, #navMenu li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: auto !important; background: transparent !important; border: none !important; cursor: pointer !important; color: var(--text-light) !important; position: static !important; flex-shrink: 0 !important; align-self: stretch !important; z-index: 2 !important; padding: 0 !important; margin: 0 !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; color: var(--text-light) !important; white-space: normal !important; }
+        .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+        [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 0 !important; padding-right: 28px !important; }
+        .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+        .nav-menu.active, #navMenu.active { max-width: 100vw !important; overflow-x: hidden !important; box-sizing: border-box !important; }
+        .navbar .sub-menu li a, nav.navbar .sub-menu li a, .zappy-products-dropdown .sub-menu a { color: var(--text-light) !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+
+    <style id="zappy-widget-visibility">
+      html[dir="rtl"] .whatsapp-float { right: 20px !important; left: auto !important; }
+      html[dir="ltr"] .whatsapp-float, html:not([dir]) .whatsapp-float { left: 20px !important; right: auto !important; }
+      html[dir="rtl"] #mic-access-tool-general-button, html[dir="rtl"] .mic-access-tool-general-button,
+      html[dir="rtl"] #mic-init-access-tool .mic-access-tool-general-button,
+      html[dir="rtl"] #mic-init-access-tool #mic-access-tool-general-button,
+      html[dir="rtl"] ._access-icon { left: 20px !important; right: auto !important; }
+      html[dir="ltr"] #mic-access-tool-general-button, html[dir="ltr"] .mic-access-tool-general-button,
+      html[dir="ltr"] #mic-init-access-tool .mic-access-tool-general-button,
+      html[dir="ltr"] #mic-init-access-tool #mic-access-tool-general-button,
+      html[dir="ltr"] ._access-icon,
+      html:not([dir]) #mic-access-tool-general-button, html:not([dir]) .mic-access-tool-general-button,
+      html:not([dir]) #mic-init-access-tool .mic-access-tool-general-button,
+      html:not([dir]) #mic-init-access-tool #mic-access-tool-general-button,
+      html:not([dir]) ._access-icon { right: 20px !important; left: auto !important; }
+      @media (max-width: 768px) { .whatsapp-float { display: flex !important; } }
+      @media (min-width: 769px) { .whatsapp-float { display: flex !important; } }
+      @media (max-width: 768px) {
+        #mic-access-tool-general-button, .mic-access-tool-general-button,
+        #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+        ._access-icon { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+        #mic-access-tool-box.opened-mic-access-tool, .mic-access-tool-box.opened-mic-access-tool,
+        #mic-init-access-tool #mic-access-tool-box.opened-mic-access-tool {
+          visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;
+        }
+      }
+      @media (min-width: 769px) {
+        #mic-access-tool-general-button, .mic-access-tool-general-button,
+        #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+        ._access-icon { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+        #mic-access-tool-box.opened-mic-access-tool, .mic-access-tool-box.opened-mic-access-tool,
+        #mic-init-access-tool #mic-access-tool-box.opened-mic-access-tool {
+          visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;
+        }
+      }
+    </style>
+</head>
+<body>
+
+
+    <div class="mobile-search-panel" id="mobile-search-panel">
+      <div class="search-wrapper">
+        <input type="text" id="mobile-search-input" placeholder="חיפוש מוצרים..." autocomplete="off">
+        <button class="search-submit" id="mobile-search-submit" title="חיפוש">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        </button>
+        <button class="close-search" id="close-mobile-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="search-results" id="mobile-search-results"></div>
+    </div>
+  
+<script>window.ZAPPY_WEBSITE_ID = "b6bc45ed-7bc6-483c-86c3-508fcf7d8b91";window.ZAPPY_API_BASE = "https://api.zappy5.com";</script><a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+  <nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+
+  <button class="phone-header-btn" data-phone="[business_phone]" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+
+  <div class="nav-container">
+    <div class="nav-right-group"><div class="nav-brand">
+      <a href="/" class="logo-link"><img class="logo" src="/assets/site-------image-1.webp" alt="העוגות של עומרי"></a>
+    </div><ul class="nav-menu" id="navMenu">
+
+    <li class="menu-item-has-children zappy-products-dropdown">
+      <a href="/products">
+        מוצרים
+        <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </a>
+      <ul class="sub-menu" id="zappy-nav-category-links">
+        <li><a href="/products">כל המוצרים</a></li>
+        <!-- Categories will be loaded dynamically -->
+      </ul>
+    </li>
+  <li><a href="/">בית</a></li><li><a href="/about">אודות</a></li><li><a href="/gallery">גלריה</a></li><li><a href="/contact">צור קשר</a></li></ul><div class="nav-ecommerce-icons nav-icons-left"><a href="/login" class="login-link nav-login" title="התחברות"><svg class="login-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></a><a href="#cart" class="cart-link nav-cart" id="cart-drawer-toggle" title="עגלת קניות"><svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="cart-count">0</span></a><div class="nav-search-box">
+    <input type="text" class="nav-search-input" id="nav-search-input" placeholder="חיפוש מוצרים..." autocomplete="off">
+    <button class="nav-search-btn" id="nav-search-btn" title="חיפוש">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+    </button>
+    <div class="nav-search-results" id="nav-search-results"></div>
+  </div></div><div class="nav-ecommerce-icons nav-icons-right"><button class="nav-search-toggle" id="mobile-search-toggle" title="חיפוש"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg></button></div></div>
+
+    
+
+    
+  </div>
+</nav>
+
+    <nav class="zappy-catalog-menu rtl" id="zappy-catalog-menu" dir="rtl" style="display:none">
+      <div class="catalog-menu-container">
+        <a href="/products" class="catalog-menu-item catalog-menu-all">כל המוצרים</a>
+        <div class="catalog-menu-categories" id="zappy-category-links">
+          <!-- Categories will be loaded dynamically -->
+        </div>
+      </div>
+    </nav>
+  
+<script>
+
+// Navbar Mobile Menu Toggle and Contrast Fix
+(function() {
+  // Use 'load' event instead of 'DOMContentLoaded' to ensure we run AFTER all other scripts
+  window.addEventListener('load', function() {
+    
+    // FIX MOBILE BUTTON CONTRAST
+    // Detect navbar background color and apply contrasting color to mobile buttons
+    const navbar = document.querySelector('.navbar, nav, header');
+    if (!navbar) {
+      console.log('[Navbar] Navbar element not found');
+      return;
+    }
+    
+    // DECLARE VARIABLES EARLY to avoid Temporal Dead Zone errors
+    // These are used in multiple places below
+    let mobileToggle = document.getElementById('mobileToggle') ||
+                       document.querySelector('.mobile-toggle') ||
+                       document.querySelector('.hamburger') ||
+                       document.querySelector('.hamburger-menu') ||
+                       document.querySelector('.menu-toggle') ||
+                       document.querySelector('.burger-menu') ||
+                       document.querySelector('[aria-label="Menu"]') ||
+                       document.querySelector('[aria-label="תפריט"]');
+    
+    const phoneBtn = document.querySelector('.phone-header-btn');
+    
+    const computedStyle = window.getComputedStyle(navbar);
+    let bgColor = computedStyle.backgroundColor;
+    
+    console.log('[Navbar] Initial navbar background:', bgColor);
+    
+    // Check if background is transparent or rgba with 0 alpha
+    const isTransparent = bgColor === 'transparent' || 
+                         bgColor === 'rgba(0, 0, 0, 0)' ||
+                         (bgColor.startsWith('rgba') && bgColor.includes(', 0)'));
+    
+    if (isTransparent) {
+      // Check for background-image or gradient
+      const bgImage = computedStyle.backgroundImage;
+      if (bgImage && bgImage !== 'none') {
+        console.log('[Navbar] Navbar has background image/gradient, using dark text');
+        bgColor = 'rgb(240, 240, 240)'; // Assume light background
+      } else {
+        // Transparent navbar - check body background
+        const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+        console.log('[Navbar] Navbar transparent, using body background:', bodyBg);
+        bgColor = bodyBg;
+      }
+    }
+    
+    // Calculate luminance to determine if background is light or dark
+    const rgb = bgColor.match(/\d+/g);
+    if (rgb && rgb.length >= 3) {
+      const r = parseInt(rgb[0]);
+      const g = parseInt(rgb[1]);
+      const b = parseInt(rgb[2]);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      
+      // Mobile button colors are set by Claude's AI-generated CSS (same as .nav-menu a)
+      // No dynamic color overrides needed - colors come from the generated navbar CSS
+      console.log('[Navbar] Mobile button colors preserved from Claude CSS (luminance:', luminance.toFixed(2) + ')');
+      
+      // FIX ICON SIZES - Ensure SVGs are properly sized and visible
+      // INJECT CRITICAL CSS TO OVERRIDE ANY CONFLICTING RULES
+      const criticalCSS = document.createElement('style');
+      criticalCSS.id = 'zappy-mobile-nav-fix';
+      const htmlLang = document.documentElement.lang || 'en';
+      const htmlDir = document.documentElement.dir || 'ltr';
+      // Check both dir attribute AND lang for RTL detection
+      // dir="rtl" is the most reliable indicator
+      const isRTL = htmlDir === 'rtl' || htmlLang === 'he' || htmlLang === 'ar';
+      
+      criticalCSS.textContent = `
+        /* Hide mobile buttons on desktop, show only on mobile */
+        @media (min-width: 769px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            display: none !important;
+          }
+        }
+        
+        /* Show and position mobile buttons correctly on mobile */
+        @media (max-width: 768px) {
+          .navbar,
+          nav.navbar {
+            min-height: 70px !important;
+          }
+
+          .mobile-toggle,
+          .phone-header-btn {
+            position: absolute !important;
+            top: 0 !important;
+            bottom: 0 !important;
+            margin-top: auto !important;
+            margin-bottom: auto !important;
+            transform: none !important;
+            z-index: 1001 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 50% !important;
+            border: none !important;
+            cursor: pointer !important;
+            padding: 6px !important;
+            background: none !important;
+            color: var(--nav-text, var(--text-light)) !important;
+            touch-action: manipulation !important;
+            -webkit-tap-highlight-color: transparent !important;
+          }
+
+          html[data-zappy-site-type="ecommerce"] .phone-header-btn,
+          body[data-zappy-site-type="ecommerce"] .phone-header-btn,
+          html[data-zappy-site-type="ecommerce"] header .phone-header-btn,
+          html[data-zappy-site-type="ecommerce"] nav .phone-header-btn {
+            display: none !important;
+            visibility: hidden !important;
+            width: 0 !important;
+            height: 0 !important;
+            min-width: 0 !important;
+            overflow: hidden !important;
+          }
+          
+          /* LTR positioning (default): hamburger LEFT, phone RIGHT */
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .mobile-toggle,
+          html[dir="ltr"] .mobile-toggle {
+            left: 12px !important;
+            right: auto !important;
+          }
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .phone-header-btn,
+          html[dir="ltr"] .phone-header-btn {
+            right: 12px !important;
+            left: auto !important;
+          }
+          
+          /* RTL positioning: hamburger RIGHT, phone LEFT */
+          html[dir="rtl"] .mobile-toggle,
+          html[lang="he"] .mobile-toggle,
+          html[lang="ar"] .mobile-toggle {
+            right: 12px !important;
+            left: auto !important;
+          }
+          html[dir="rtl"] .phone-header-btn,
+          html[lang="he"] .phone-header-btn,
+          html[lang="ar"] .phone-header-btn {
+            left: 12px !important;
+            right: auto !important;
+          }
+          
+          /* CRITICAL: Ensure nav-container has min-height on mobile */
+          /* All children are positioned absolutely/fixed on mobile, so height:auto collapses to 0 */
+          .nav-container {
+            min-height: 70px !important;
+            position: relative !important;
+          }
+          
+          /* Ensure SVG icons are properly sized and inherit color */
+          .mobile-toggle svg,
+          .phone-header-btn svg {
+            width: 24px !important;
+            height: 24px !important;
+            /* Don't force display - let JavaScript control hamburger/close toggle */
+          }
+          
+          /* Reset nav-cta-container on mobile - remove desktop box-shadow/padding */
+          /* that creates a visible ghost box when CTA button is hidden */
+          .nav-cta-container {
+            box-shadow: none !important;
+            padding: 0 !important;
+          }
+          
+          /* Hide nav-cta-container entirely on mobile when there's no lang-switcher */
+          /* (only the CTA button is inside, and it's hidden on mobile) */
+          .nav-cta-container:not(:has(.lang-switcher)) {
+            display: none !important;
+          }
+          
+          /* CRITICAL: Prevent hero image fade gradient from bleeding over headline text */
+          /* The .image-fade-gradient has bottom: -30px (extends below parent) */
+          /* On mobile stacked layout, this overlaps the h1 text below the image */
+          .hero-image-column {
+            overflow: hidden !important;
+          }
+          .image-fade-gradient {
+            bottom: 0 !important;
+          }
+          
+          /* Hide desktop language switcher on mobile - hamburger menu handles it */
+          /* High specificity to override stored CSS */
+          .lang-switcher,
+          .nav-cta-container .lang-switcher,
+          .nav-container .lang-switcher,
+          .navbar .lang-switcher,
+          .navbar .nav-cta-container .lang-switcher {
+            display: none !important;
+          }
+        }
+      `;
+      
+      // Remove existing fix if present and inject new one
+      const existing = document.getElementById('zappy-mobile-nav-fix');
+      if (existing) existing.remove();
+      document.head.appendChild(criticalCSS);
+      
+      console.log('[Navbar] Critical CSS injected for mobile nav positioning');
+      
+      // ONLY apply inline positioning styles on mobile viewport
+      // On desktop, the CSS handles hiding these buttons with display: none
+      // Inline styles were breaking desktop layout by overriding CSS
+      const isMobileViewport = window.innerWidth <= 768;
+      
+      if (mobileToggle) {
+        // Icon sizing applies to all viewports for consistency
+        const hamburgerIcon = mobileToggle.querySelector('.hamburger-icon');
+        const closeIcon = mobileToggle.querySelector('.close-icon');
+        
+        if (hamburgerIcon) {
+          hamburgerIcon.style.setProperty('width', '24px', 'important');
+          hamburgerIcon.style.setProperty('height', '24px', 'important');
+          hamburgerIcon.style.setProperty('display', 'block', 'important'); // Show hamburger by default
+        }
+        if (closeIcon) {
+          closeIcon.style.setProperty('width', '24px', 'important');
+          closeIcon.style.setProperty('height', '24px', 'important');
+          closeIcon.style.setProperty('display', 'none', 'important'); // Hide close icon by default
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          mobileToggle.style.setProperty('position', 'absolute', 'important');
+          mobileToggle.style.setProperty('top', '0', 'important');
+          mobileToggle.style.setProperty('bottom', '0', 'important');
+          mobileToggle.style.setProperty('margin-top', 'auto', 'important');
+          mobileToggle.style.setProperty('margin-bottom', 'auto', 'important');
+          mobileToggle.style.setProperty('transform', 'none', 'important');
+          mobileToggle.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          
+          console.log('[Navbar] Mobile toggle positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          mobileToggle.style.removeProperty('position');
+          mobileToggle.style.removeProperty('top');
+          mobileToggle.style.removeProperty('transform');
+          mobileToggle.style.removeProperty('z-index');
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared mobile toggle inline positioning');
+        }
+      }
+      
+      if (phoneBtn) {
+        // Icon sizing applies to all viewports
+        const phoneIcon = phoneBtn.querySelector('svg');
+        if (phoneIcon) {
+          phoneIcon.style.width = '24px';
+          phoneIcon.style.height = '24px';
+          phoneIcon.setAttribute('width', '24');
+          phoneIcon.setAttribute('height', '24');
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          phoneBtn.style.setProperty('position', 'absolute', 'important');
+          phoneBtn.style.setProperty('top', '0', 'important');
+          phoneBtn.style.setProperty('bottom', '0', 'important');
+          phoneBtn.style.setProperty('margin-top', 'auto', 'important');
+          phoneBtn.style.setProperty('margin-bottom', 'auto', 'important');
+          phoneBtn.style.setProperty('transform', 'none', 'important');
+          phoneBtn.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          
+          console.log('[Navbar] Phone button positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          phoneBtn.style.removeProperty('position');
+          phoneBtn.style.removeProperty('top');
+          phoneBtn.style.removeProperty('transform');
+          phoneBtn.style.removeProperty('z-index');
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared phone button inline positioning');
+        }
+      }
+    } else {
+      console.log('[Navbar] Could not parse background color:', bgColor);
+    }
+    
+    // MOBILE MENU TOGGLE
+    // Re-query in case DOM changed (mobileToggle already declared at top of function)
+    mobileToggle = document.getElementById('mobileToggle') ||
+                   document.querySelector('.mobile-toggle') ||
+                   document.querySelector('.hamburger') ||
+                   document.querySelector('.hamburger-menu') ||
+                   document.querySelector('.menu-toggle') ||
+                   document.querySelector('.burger-menu') ||
+                   document.querySelector('[aria-label="Menu"]') ||
+                   document.querySelector('[aria-label="תפריט"]');
+    
+    // EXPANDED SEARCH: Find nav menu by ID or class
+    const navMenu = document.getElementById('navMenu') ||
+                  document.querySelector('.nav-menu') ||
+                  document.querySelector('.nav-links') ||
+                  document.querySelector('nav ul:not(.submenu)');
+    
+    if (!mobileToggle || !navMenu) {
+      console.log('[Navbar] Mobile toggle or menu not found:', { toggle: !!mobileToggle, menu: !!navMenu });
+      return;
+    }
+    
+    // Ensure navMenu has ID for CSS targeting
+    if (!navMenu.id) {
+      navMenu.id = 'navMenu';
+    }
+    
+    console.log('[Navbar] Initializing mobile menu...');
+    
+    // Remove any existing event listeners by cloning the button
+    const newToggle = mobileToggle.cloneNode(true);
+    mobileToggle.parentNode.replaceChild(newToggle, mobileToggle);
+    
+    // Toggle menu handler (shared by click and touchend)
+    function handleToggle(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+      const closeIcon = newToggle.querySelector('.close-icon');
+      const isActive = navMenu.classList.contains('active');
+      
+      if (isActive) {
+        // Close menu
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed');
+      } else {
+        // Open menu
+        navMenu.classList.add('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'none', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'block', 'important');
+        document.body.style.overflow = 'hidden';
+        console.log('[Navbar] Menu opened');
+      }
+    }
+    
+    // Use click for desktop/emulation and touchend as iOS Safari fallback.
+    // Prevent double-fire with a timestamp guard.
+    var lastToggleTime = 0;
+    function guardedToggle(e) {
+      var now = Date.now();
+      if (now - lastToggleTime < 300) return;
+      lastToggleTime = now;
+      handleToggle(e);
+    }
+    
+    newToggle.addEventListener('click', guardedToggle);
+    newToggle.addEventListener('touchend', guardedToggle);
+    
+    // Close menu when clicking nav links (but NOT dropdown toggles)
+    const navLinks = navMenu.querySelectorAll('a');
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        // Don't close if it's a dropdown child (unless it's a real navigation link)
+        if (this.getAttribute('href') === '#') return;
+        
+        const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+        const closeIcon = newToggle.querySelector('.close-icon');
+        
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed (link clicked)');
+      });
+    });
+    
+    // DROPDOWN MENU TOGGLE (for mobile and touch devices)
+    var dropdownToggles = navMenu.querySelectorAll('.dropdown-toggle');
+    dropdownToggles.forEach(function(toggle) {
+      toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var parent = this.closest('.nav-dropdown');
+        if (!parent) return;
+        
+        // Close other open dropdowns at the same level
+        var siblings = parent.parentNode.querySelectorAll('.nav-dropdown.open');
+        siblings.forEach(function(sib) {
+          if (sib !== parent) sib.classList.remove('open');
+        });
+        
+        parent.classList.toggle('open');
+        console.log('[Navbar] Dropdown toggled:', parent.classList.contains('open') ? 'open' : 'closed');
+      });
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.nav-dropdown')) {
+        var openDropdowns = document.querySelectorAll('.nav-dropdown.open');
+        openDropdowns.forEach(function(dd) { dd.classList.remove('open'); });
+      }
+    });
+    
+    console.log('[Navbar] Dropdown handlers initialized for ' + dropdownToggles.length + ' dropdowns');
+    
+    // Phone button functionality (phoneBtn already declared at top of function)
+    if (phoneBtn) {
+      phoneBtn.addEventListener('click', function() {
+        // Get phone number from placeholder in page or use default
+        const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+        const phoneNumber = phoneLinks.length > 0 
+          ? phoneLinks[0].getAttribute('href').replace('tel:', '')
+          : '[business_phone]';
+        
+        window.location.href = 'tel:' + phoneNumber;
+        console.log('[Navbar] Phone button clicked');
+      });
+    }
+    
+    console.log('[Navbar] Mobile menu initialized successfully');
+    
+    // WhatsApp button visibility is now controlled via CSS (siteSettings).
+    // No JS-based desktop hiding — the button is visible on both mobile and desktop by default.
+  });
+})();
+
+</script>
+  
+  <main id="main">
+    <section class="about-story-section" data-layout-spec="אודות-story" dir="rtl">
+  <!-- Paper grain texture overlay -->
+  <div class="about-story-grain" aria-hidden="true"></div>
+
+  <!-- Decorative motif: gold heart divider -->
+  <div class="about-story-heart-motif" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" width="120" height="24" viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="12" x2="42" y2="12" stroke="#C9954C" stroke-width="1.5"></line>
+      <path d="M60 20 C60 20 48 13 48 7.5 C48 4.5 50.5 2 53.5 2 C56 2 58 3.5 60 6 C62 3.5 64 2 66.5 2 C69.5 2 72 4.5 72 7.5 C72 13 60 20 60 20Z" stroke="#C9954C" stroke-width="1.5" fill="none"></path>
+      <line x1="78" y1="12" x2="120" y2="12" stroke="#C9954C" stroke-width="1.5"></line>
+    </svg>
+  </div>
+
+  <div class="about-story-container">
+    <!-- Text Column (START / RIGHT in RTL) -->
+    <div class="about-story-text">
+      <span class="about-story-label">הסיפור שלנו</span>
+      <h1 class="about-story-h1">כל עוגה היא<br><em>יצירת אמנות</em></h1>
+      <p class="about-story-p">העוגות של עומרי נולדו מתוך אהבה עמוקה לאפייה ולרגעים שמרגישים מיוחדים. כל עוגה מוכנה בקפידה, מחומרי גלם איכותיים, עם תשומת לב לפרטים הקטנים ביותר — מהציפוי הרך ועד לעיטור האחרון. אנחנו מאמינים שמאחורי כל חגיגה עומדת עוגה שמספרת סיפור.</p>
+      <p class="about-story-p">בין אם מדובר ביום הולדת שלא ייגמר, חתונה חלומית, אירוע עסקי או מתנה מהלב — כל הזמנה מקבלת יחס אישי ומלא מסירות. אנחנו לא רק אופים עוגות; אנחנו יוצרים זיכרונות שנשארים הרבה אחרי שהנרות כבו.</p>
+      <a href="/contact" class="about-story-cta">
+        <span>צרו קשר</span>
+        <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M11.5 9L7 4.5M7 13.5L11.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Image Column (END / Left in RTL) -->
+    <div class="about-story-images">
+      <!-- Main portrait image -->
+      <figure class="about-story-main-fig">
+        <img loading="eager" fetchpriority="high" data-placeholder="about-story-image-1" data-context="A stunning close-up portrait of an elegant celebration cake on a marble surface — multi-layered with smooth ivory buttercream frosting, delicate sugar flowers in blush pink and dusty rose, gold leaf accents, and soft natural light casting warm shadows. Premium bakery aesthetic, editorial food photography style." width="520" height="640" src="/assets/site-about-story-image-1.webp" alt="עוגת חגיגה עם קרם חמאה ופרחי סוכר מרהיבים" class="about-story-main-img">
+        <!-- Decorative pink brush stroke behind image -->
+        <div class="about-story-brush" aria-hidden="true">
+          <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 220 60" width="220" height="60" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10,30 Q30,10 70,28 Q110,46 150,22 Q180,8 210,30 Q200,48 160,42 Q120,56 80,40 Q40,52 10,38 Z" fill="#B33B6B" fill-opacity="0.13"></path>
+          </svg>
+        </div>
+      </figure>
+
+      <!-- Secondary detail tile (peeking from bottom-start corner) -->
+      <figure class="about-story-detail-fig">
+        <img loading="lazy" decoding="async" data-placeholder="about-story-image-2" data-context="A close-up detail shot of a cake decorator hand piping intricate buttercream rosettes onto a cake tier, showing craftsmanship and artisanal skill. Warm kitchen light, bokeh background, premium bakery confectionery atmosphere." width="200" height="200" src="/assets/site-about-story-image-2.webp" alt="פרט של קישוט עוגה בעבודת יד" class="about-story-detail-img">
+      </figure>
+    </div>
+  </div>
+
+  <!-- Bottom scalloped frosting-edge SVG divider -->
+  <div class="about-story-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 L0,48
+        Q30,28 60,48 Q90,68 120,48 Q150,28 180,48 Q210,68 240,48
+        Q270,28 300,48 Q330,68 360,48 Q390,28 420,48 Q450,68 480,48
+        Q510,28 540,48 Q570,68 600,48 Q630,28 660,48 Q690,68 720,48
+        Q750,28 780,48 Q810,68 840,48 Q870,28 900,48 Q930,68 960,48
+        Q990,28 1020,48 Q1050,68 1080,48 Q1110,28 1140,48 Q1170,68 1200,48
+        L1200,80 Z" fill="#F6EEE9"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="about-principles-section" dir="rtl" data-layout-spec="אודות-principles">
+  <div class="about-principles-container">
+
+    <!-- Section Header -->
+    <div class="about-principles-header">
+      <span class="about-principles-eyebrow">הערכים שלנו</span>
+      <h2 class="about-principles-title">העקרונות שמנחים כל עוגה</h2>
+      <p class="about-principles-subtitle">כל עוגה שיוצאת מהמטבח שלנו נושאת בתוכה מחויבות עמוקה לאיכות, ליופי ולשקיפות — כי אנחנו מאמינים שחגיגה אמיתית מתחילה בפרטים הקטנים.</p>
+    </div>
+
+    <!-- Four Principles Grid -->
+    <div class="about-principles-grid">
+
+      <!-- Principle 1 -->
+      <article class="about-principle-block">
+        <div class="about-principle-number" aria-hidden="true">01</div>
+        <div class="about-principle-content">
+          <div class="about-principle-accent-line" aria-hidden="true"></div>
+          <h3 class="about-principle-title">עבודת יד אמיתית</h3>
+          <p class="about-principle-text">כל עוגה מוכנה בעבודת יד מלאה, מהבצק ועד לקישוטים האחרונים. אנחנו לא מתפשרים על קיצורי דרך — כל שכבה, כל קרם וכל פרט קטן מקבלים את הזמן והתשומת לב שהם ראויים לה.</p>
+        </div>
+      </article>
+
+      <!-- Principle 2 -->
+      <article class="about-principle-block">
+        <div class="about-principle-number" aria-hidden="true">02</div>
+        <div class="about-principle-content">
+          <div class="about-principle-accent-line" aria-hidden="true"></div>
+          <h3 class="about-principle-title">הצגה ויזואלית מרהיבה</h3>
+          <p class="about-principle-text">עוגה יפה היא חוויה לפני שהיא נטעמת. אנחנו משקיעים בעיצוב, בצבעים ובפרטים האסתטיים כדי שכל עוגה תיראה כיצירת אמנות — מוכנה לצילום ולרגע המיוחד שלכם.</p>
+        </div>
+      </article>
+
+      <!-- Principle 3 -->
+      <article class="about-principle-block">
+        <div class="about-principle-number" aria-hidden="true">03</div>
+        <div class="about-principle-content">
+          <div class="about-principle-accent-line" aria-hidden="true"></div>
+          <h3 class="about-principle-title">שקיפות מלאה</h3>
+          <p class="about-principle-text">כל עוגה בקטלוג מלווה בתמונה באיכות גבוהה, תיאור מפורט של המרכיבים והטעמים, ומחיר ברור — כי אנחנו מאמינים שכדי לבחור נכון צריך לדעת הכל.</p>
+        </div>
+      </article>
+
+      <!-- Principle 4 -->
+      <article class="about-principle-block">
+        <div class="about-principle-number" aria-hidden="true">04</div>
+        <div class="about-principle-content">
+          <div class="about-principle-accent-line" aria-hidden="true"></div>
+          <h3 class="about-principle-title">תוכן מתעדכן תמיד</h3>
+          <p class="about-principle-text">הקטלוג שלנו חי ונושם — עומרי מוסיף עוגות חדשות, מעדכן מחירים ומחליף תמונות בכל עת. כך תמיד תמצאו את ההצעות העדכניות ביותר, טריות כמו העוגות עצמן.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- Bottom divider: gradient fade from cream into teal-tinted light background -->
+  <div class="about-principles-divider-wrapper" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="principlesDividerGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F6EEE9" stop-opacity="0"></stop>
+          <stop offset="100%" stop-color="#E8F5F4"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0,72 L0,28 Q150,8 300,22 T600,14 Q750,6 900,20 T1200,12 L1200,72 Z" fill="#e8f4f3"></path>
+      <path d="M0,72 L0,38 Q200,20 400,32 T800,24 Q1000,16 1200,28 L1200,72 Z" fill="#e8f4f3"></path>
+    </svg>
+  </div>
+
+</section>
+
+<section class="about-process-section" data-layout-spec="אודות-process" dir="rtl">
+  <!-- Decorative background texture -->
+  <div class="about-process-texture" aria-hidden="true"></div>
+
+  <div class="about-process-container">
+    <!-- Intro Block -->
+    <div class="about-process-intro">
+      <div class="about-process-eyebrow">
+        <svg data-no-icon-edit="true" aria-hidden="true" width="80" height="20" viewBox="0 0 80 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="10" x2="28" y2="10" stroke="#F2A23A" stroke-width="2"></line>
+          <path d="M40 4 L36 10 L40 16 L44 10 Z" fill="none" stroke="#F2A23A" stroke-width="1.5"></path>
+          <line x1="52" y1="10" x2="80" y2="10" stroke="#F2A23A" stroke-width="2"></line>
+        </svg>
+        <span>מהחלום לצלחת</span>
+        <svg data-no-icon-edit="true" aria-hidden="true" width="80" height="20" viewBox="0 0 80 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="10" x2="28" y2="10" stroke="#F2A23A" stroke-width="2"></line>
+          <path d="M40 4 L36 10 L40 16 L44 10 Z" fill="none" stroke="#F2A23A" stroke-width="1.5"></path>
+          <line x1="52" y1="10" x2="80" y2="10" stroke="#F2A23A" stroke-width="2"></line>
+        </svg>
+      </div>
+      <h2 class="about-process-title">כך נולדת כל עוגה של עומרי</h2>
+      <p class="about-process-desc">כל עוגה שיוצאת מהמטבח שלנו עוברת תהליך מדוקדק של יצירה — מהרגע שמתגבשת ההשראה ועד לרגע שהעוגה מוצגת בכל הדרה. כי אצלנו, כל פרט חשוב.</p>
+    </div>
+
+    <!-- Steps Grid -->
+    <div class="about-process-steps">
+
+      <!-- Step 1 -->
+      <article class="about-process-step step-variant-a">
+        <div class="step-number-badge">01</div>
+        <div class="step-icon-wrap">
+          <svg data-element-type="icon" data-icon-type="svg" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="22" cy="18" r="9" stroke="currentColor" stroke-width="2" fill="none"></circle>
+            <path d="M22 9 C22 9 18 5 14 8 C10 11 13 16 16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"></path>
+            <path d="M15 27 Q22 32 29 27" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"></path>
+            <line x1="22" y1="27" x2="22" y2="36" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+            <line x1="16" y1="36" x2="28" y2="36" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3 class="step-title">השראה ורעיון</h3>
+          <p class="step-text">כל עוגה מתחילה ברעיון — טעם שמתגנב לחלום, שילוב צבעים שמרגש, או בקשה מיוחדת של לקוח אהוב. ההשראה מגיעה מכל מקום.</p>
+        </div>
+      </article>
+
+      <!-- Step 2 -->
+      <article class="about-process-step step-variant-b">
+        <div class="step-number-badge">02</div>
+        <div class="step-icon-wrap">
+          <svg data-element-type="icon" data-icon-type="svg" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="8" y="10" width="28" height="26" rx="3" stroke="currentColor" stroke-width="2" fill="none"></rect>
+            <path d="M14 20 L30 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M14 26 L24 26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M28 6 L28 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M16 6 L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="32" cy="32" r="6" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M30 32 L31.5 33.5 L34.5 30.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3 class="step-title">תכנון ועיצוב</h3>
+          <p class="step-text">לאחר גיבוש הרעיון, אנחנו מתכננים את העיצוב בקפידה — מבנה השכבות, הציפוי, הקישוטים, והפלטת הצבעים — הכל נבחר בכוונה.</p>
+        </div>
+      </article>
+
+      <!-- Step 3 -->
+      <article class="about-process-step step-variant-a">
+        <div class="step-number-badge">03</div>
+        <div class="step-icon-wrap">
+          <svg data-element-type="icon" data-icon-type="svg" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M10 34 L10 20 Q10 16 14 16 L30 16 Q34 16 34 20 L34 34 Z" stroke="currentColor" stroke-width="2" fill="none"></path>
+            <path d="M8 34 L36 34" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M16 16 Q16 10 22 10 Q28 10 28 16" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+            <path d="M18 24 Q22 22 26 24 Q22 26 18 24 Z" fill="currentColor" opacity="0.5"></path>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3 class="step-title">הכנה ואפייה</h3>
+          <p class="step-text">עם חומרי גלם טריים ומובחרים, מתחיל הקסם האמיתי. כל שכבה נאפית בנפרד, הקרמים מוכנים ביד, וכל פרט מקבל את הזמן שמגיע לו.</p>
+        </div>
+      </article>
+
+      <!-- Step 4 -->
+      <article class="about-process-step step-variant-b">
+        <div class="step-number-badge">04</div>
+        <div class="step-icon-wrap">
+          <svg data-element-type="icon" data-icon-type="svg" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="22" cy="22" r="13" stroke="currentColor" stroke-width="2" fill="none"></circle>
+            <path d="M22 14 L22 22 L28 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M14 8 Q22 4 30 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"></path>
+            <circle cx="22" cy="4" r="2" fill="currentColor" opacity="0.6"></circle>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3 class="step-title">הגשה ומסירה</h3>
+          <p class="step-text">הגימור האחרון — קישוטים, עיטורי שוקולד, פרחים אכילים — כל זה מגיע בדיוק לפני המסירה, כך שהעוגה תגיע אליכם בשיאה.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- Bottom torn ribbon divider transitioning to audience section -->
+  <div class="about-process-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,90 L0,42 Q25,36 50,44 T110,38 Q140,42 170,34 T230,40 Q260,36 290,44 T350,36 Q380,42 410,34 T470,40 Q500,36 530,44 T590,36 Q620,42 650,34 T710,40 Q740,36 770,44 T830,36 Q860,42 890,34 T950,40 Q980,36 1010,44 T1070,36 Q1100,42 1130,34 T1200,40 L1200,90 Z" fill="var(--bg-light)"></path>
+      <!-- Candied apricot accent ribbon -->
+      <path d="M0,62 Q25,56 50,64 T110,58 Q140,62 170,54 T230,60 Q260,56 290,64 T350,56 Q380,62 410,54 T470,60 Q500,56 530,64 T590,56 Q620,62 650,54 T710,60 Q740,56 770,64 T830,56 Q860,62 890,54 T950,60 Q980,56 1010,64 T1070,56 Q1100,62 1130,54 T1200,60 L1200,66 Q1100,60 1070,62 T950,66 Q860,68 830,62 T710,66 Q620,68 590,62 T470,66 Q380,68 350,62 T230,66 Q140,68 110,64 T50,70 Q25,62 0,68 Z" fill="var(--bg-light)" opacity="0.35"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="about-audience-section" data-layout-spec="אודות-audience" dir="rtl">
+  <!-- Decorative background texture -->
+  <div class="about-audience-texture" aria-hidden="true"></div>
+
+  <div class="about-audience-container">
+    <!-- Section Header -->
+    <div class="about-audience-header">
+      <div class="about-audience-heart-divider" aria-hidden="true">
+        <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 200 30" xmlns="http://www.w3.org/2000/svg" width="200" height="30">
+          <line x1="0" y1="15" x2="75" y2="15" stroke="var(--accent)" stroke-width="1.5"></line>
+          <path d="M100,22 C100,22 88,12 88,7 C88,3 91,1 94,1 C96.5,1 98.5,2.5 100,4.5 C101.5,2.5 103.5,1 106,1 C109,1 112,3 112,7 C112,12 100,22 100,22 Z" fill="none" stroke="var(--accent)" stroke-width="1.5"></path>
+          <line x1="125" y1="15" x2="200" y2="15" stroke="var(--accent)" stroke-width="1.5"></line>
+        </svg>
+      </div>
+      <h2 class="about-audience-title">לְמִי אֲנִי אוֹפֶה?</h2>
+      <p class="about-audience-subtitle">כל עוגה נולדת מתוך הבנה עמוקה של הרגע המיוחד שלכם — ושל מי שיחגוג אותו</p>
+    </div>
+
+    <!-- Main Split Layout -->
+    <div class="about-audience-split">
+      <!-- Image Column (START / RIGHT in RTL) -->
+      <div class="about-audience-image-col">
+        <div class="about-audience-image-wrapper">
+          <img loading="lazy" decoding="async" data-placeholder="about-audience-image-1" data-context="A warm, premium celebration setting in a bakery context: an elegantly decorated table with a tall multi-tiered celebration cake adorned with fresh flowers and gold leaf, surrounded by dessert platters, champagne flutes, and soft candlelight. The atmosphere is festive and intimate — warm tones of blush, cream, and gold. High-quality editorial food photography style." width="600" height="750" src="/assets/site-about-audience-image-1.webp" alt="שולחן חגיגי מעוצב עם עוגת יום הולדת מרהיבה וקינוחים מיוחדים">
+          <!-- Decorative accent badge -->
+          <div class="about-audience-badge" aria-hidden="true">
+            <span class="about-audience-badge-icon">✦</span>
+            <span class="about-audience-badge-text">עוגות בהזמנה אישית</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Column (END / Left in RTL) -->
+      <div class="about-audience-content-col">
+        <!-- Audience Block 1 -->
+        <article class="about-audience-block">
+          <div class="about-audience-block-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+              <circle cx="24" cy="24" r="22" stroke="var(--primary)" stroke-width="1.5" fill="var(--bg-light)"></circle>
+              <path d="M24 14 C24 14 20 20 20 24 C20 26.2 21.8 28 24 28 C26.2 28 28 26.2 28 24 C28 20 24 14 24 14Z" fill="var(--primary)" opacity="0.8"></path>
+              <path d="M18 32 Q24 29 30 32" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" fill="none"></path>
+              <path d="M20 20 L16 16 M28 20 L32 16" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="about-audience-block-content">
+            <h3 class="about-audience-block-title">ימי הולדת וחגיגות אישיות</h3>
+            <p class="about-audience-block-text">כשמדובר ביום המיוחד שלכם או של אהוביכם, אני יוצר עוגה שמספרת את הסיפור שלכם. מעוגות יום הולדת מרהיבות ועד קינוחים מותאמים אישית — כל פרט מחושב כדי להפוך את הרגע לבלתי נשכח.</p>
+          </div>
+        </article>
+
+        <!-- Divider line -->
+        <div class="about-audience-divider" aria-hidden="true"></div>
+
+        <!-- Audience Block 2 -->
+        <article class="about-audience-block">
+          <div class="about-audience-block-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+              <circle cx="24" cy="24" r="22" stroke="var(--secondary)" stroke-width="1.5" fill="var(--bg-light)"></circle>
+              <rect x="14" y="20" width="20" height="14" rx="2" stroke="var(--secondary)" stroke-width="1.5" fill="none"></rect>
+              <path d="M18 20 L18 17 Q18 14 21 14 L27 14 Q30 14 30 17 L30 20" stroke="var(--secondary)" stroke-width="1.5" fill="none"></path>
+              <path d="M24 24 L24 30" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M21 27 L27 27" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="about-audience-block-content">
+            <h3 class="about-audience-block-title">מארגני אירועים ומסיבות</h3>
+            <p class="about-audience-block-text">לאנשי המקצוע שיוצרים חוויות — אני השותף האמין שלכם. עוגות מרשימות שמשתלבות בכל קונספט עיצובי, מסופקות בזמן ובמצב מושלם. אני עובד בצמוד לצרכי האירוע שלכם ומספק פתרון מתוק שמרשים כל אורח.</p>
+          </div>
+        </article>
+
+        <!-- Divider line -->
+        <div class="about-audience-divider" aria-hidden="true"></div>
+
+        <!-- Audience Block 3 -->
+        <article class="about-audience-block">
+          <div class="about-audience-block-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+              <circle cx="24" cy="24" r="22" stroke="var(--accent)" stroke-width="1.5" fill="var(--bg-light)"></circle>
+              <rect x="13" y="16" width="22" height="16" rx="2" stroke="var(--accent)" stroke-width="1.5" fill="none"></rect>
+              <path d="M13 21 L35 21" stroke="var(--accent)" stroke-width="1.2"></path>
+              <path d="M17 25 L25 25 M17 28 L22 28" stroke="var(--primary)" stroke-width="1.2" stroke-linecap="round"></path>
+              <circle cx="31" cy="26.5" r="3" stroke="var(--primary)" stroke-width="1.2" fill="none"></circle>
+            </svg>
+          </div>
+          <div class="about-audience-block-content">
+            <h3 class="about-audience-block-title">לקוחות עסקיים ומתנות קורפורטיביות</h3>
+            <p class="about-audience-block-text">רוצים להרשים לקוחות, לחגוג הצלחה של הצוות, או לשלוח מתנה שתיזכר לאורך זמן? קינוחים ועוגות ממותגות ומעוצבות ברמה גבוהה — אידיאליות לאירועי חברה, השקות מוצר, ומתנות עסקיות מרשימות.</p>
+          </div>
+        </article>
+
+        <!-- Closing sentence -->
+        <div class="about-audience-closing">
+          <p class="about-audience-closing-text">בין אם מדובר בחגיגה אינטימית או באירוע גדול — כל עוגה שאני יוצר מותאמת במיוחד לרגע שלכם, עם אהבה ומקצועיות שמרגישים בכל ביס.</p>
+          <a href="#contact" class="about-audience-cta">
+            <span>בואו נתכנן יחד</span>
+            <i class="fa-solid fa-arrow-right" style="transform: scaleX(-1);"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom curved paper-cut divider -->
+  <div class="about-audience-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,90 L0,55 Q150,30 300,50 Q450,70 600,40 Q750,10 900,45 Q1050,75 1200,50 L1200,90 Z" fill="#3D2016"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="about-invitation-section" data-layout-spec="אודות-invitation" dir="rtl">
+  <!-- Confetti micro-texture decorations -->
+  <div class="about-invitation-section__confetti about-invitation-section__confetti--top-right" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" width="220" height="180" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="180" y="12" width="8" height="8" rx="2" fill="rgba(242,162,58,0.35)" transform="rotate(25 180 12)"></rect>
+      <rect x="150" y="35" width="5" height="5" rx="1" fill="rgba(179,59,107,0.3)" transform="rotate(45 150 35)"></rect>
+      <rect x="195" y="55" width="6" height="6" rx="1" fill="rgba(74,167,161,0.3)" transform="rotate(15 195 55)"></rect>
+      <circle cx="170" cy="20" r="3" fill="rgba(242,162,58,0.25)"></circle>
+      <rect x="205" y="30" width="4" height="10" rx="2" fill="rgba(179,59,107,0.2)" transform="rotate(60 205 30)"></rect>
+      <circle cx="210" cy="70" r="2" fill="rgba(74,167,161,0.35)"></circle>
+      <rect x="140" y="60" width="6" height="6" rx="1" fill="rgba(242,162,58,0.2)" transform="rotate(30 140 60)"></rect>
+      <circle cx="185" cy="90" r="4" fill="rgba(179,59,107,0.15)"></circle>
+      <rect x="160" y="100" width="5" height="5" rx="1" fill="rgba(74,167,161,0.25)" transform="rotate(50 160 100)"></rect>
+      <circle cx="200" cy="110" r="2.5" fill="rgba(242,162,58,0.3)"></circle>
+      <rect x="130" y="15" width="4" height="4" rx="1" fill="rgba(179,59,107,0.25)" transform="rotate(70 130 15)"></rect>
+      <circle cx="145" cy="85" r="2" fill="rgba(242,162,58,0.2)"></circle>
+    </svg>
+  </div>
+
+  <div class="about-invitation-section__confetti about-invitation-section__confetti--bottom-left" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" width="220" height="180" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="140" width="8" height="8" rx="2" fill="rgba(242,162,58,0.35)" transform="rotate(35 20 140)"></rect>
+      <rect x="50" y="155" width="5" height="5" rx="1" fill="rgba(179,59,107,0.3)" transform="rotate(55 50 155)"></rect>
+      <rect x="10" y="110" width="6" height="6" rx="1" fill="rgba(74,167,161,0.3)" transform="rotate(20 10 110)"></rect>
+      <circle cx="40" cy="165" r="3" fill="rgba(242,162,58,0.25)"></circle>
+      <rect x="5" y="145" width="4" height="10" rx="2" fill="rgba(179,59,107,0.2)" transform="rotate(65 5 145)"></rect>
+      <circle cx="70" cy="130" r="2" fill="rgba(74,167,161,0.35)"></circle>
+      <rect x="80" y="158" width="6" height="6" rx="1" fill="rgba(242,162,58,0.2)" transform="rotate(40 80 158)"></rect>
+      <circle cx="25" cy="90" r="4" fill="rgba(179,59,107,0.15)"></circle>
+      <rect x="55" y="100" width="5" height="5" rx="1" fill="rgba(74,167,161,0.25)" transform="rotate(55 55 100)"></rect>
+      <circle cx="15" cy="75" r="2.5" fill="rgba(242,162,58,0.3)"></circle>
+      <rect x="90" y="120" width="4" height="4" rx="1" fill="rgba(179,59,107,0.25)" transform="rotate(75 90 120)"></rect>
+      <circle cx="65" cy="170" r="2" fill="rgba(242,162,58,0.2)"></circle>
+    </svg>
+  </div>
+
+  <!-- Teal paint splash decoration -->
+  <div class="about-invitation-section__splash" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" width="160" height="120" viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10,60 Q30,20 70,30 Q90,10 120,40 Q150,30 155,60 Q160,90 130,100 Q100,120 70,105 Q30,115 15,90 Q0,75 10,60Z" fill="rgba(74,167,161,0.12)"></path>
+    </svg>
+  </div>
+
+  <div class="about-invitation-section__container">
+    <!-- Decorative accent line -->
+    <div class="about-invitation-section__accent-line" aria-hidden="true"></div>
+
+    <!-- Small label -->
+    <span class="about-invitation-section__label">נשמח לשמוע מכם</span>
+
+    <!-- Main heading -->
+    <h2 class="about-invitation-section__heading">מוכנים לעוגת החלומות שלכם?</h2>
+
+    <!-- Paragraph -->
+    <p class="about-invitation-section__body">כל אירוע מיוחד מתחיל בעוגה שמספרת סיפור. בין אם מדובר ביום הולדת מפנק, חתונה בלתי נשכחת, או כל חגיגה שמגיעה מהלב — אנחנו כאן כדי להפוך את החזון שלכם למציאות מתוקה. צרו איתנו קשר ונתחיל לתכנן יחד.</p>
+
+    <!-- CTA Button -->
+    <a href="/contact" class="about-invitation-section__cta">
+      <span>בואו נדבר</span>
+      <i class="fa fa-arrow-left" aria-hidden="true"></i>
+    </a>
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer" dir="rtl" aria-label="כותרת תחתונה של האתר">
+  <div class="footer-top">
+    <div class="footer-container">
+
+      <!-- Column 1: Company Info -->
+      <div class="footer-col footer-brand">
+        <a href="/" class="footer-logo-link">
+          <img src="/assets/bakery-confectionery-logo.webp" alt="העוגות של עומרי" class="logo">
+        </a>
+        <p class="footer-tagline">מאפייה בוטיק עם לב — עוגות מעוצבות בהשראת רגעים מיוחדים, מוכנות בידיים אוהבות לכל אירוע.</p>
+        <div class="footer-badges">
+          <span class="badge"><i class="fas fa-star"></i> מוצרים טריים מדי יום</span>
+          <span class="badge"><i class="fas fa-gift"></i> הזמנות אישיות בברכה</span>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer-col footer-links">
+        <h3 class="footer-heading">ניווט מהיר</h3>
+        <ul class="footer-nav">
+          <li><a href="/">בית</a></li>
+          <li><a href="/about">אודות</a></li>
+          <li><a href="/gallery">גלריה</a></li>
+          <li><a href="/contact">צור קשר</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact Info -->
+      <div class="footer-col footer-contact-col">
+        <h3 class="footer-heading">יצירת קשר</h3>
+        <ul class="footer-contact">
+          <li>
+            <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+            <span class="contact-text"><a href="mailto:[business_email]">[business_email]</a></span>
+          </li>
+          <li>
+            <span class="contact-icon"><i class="fas fa-phone"></i></span>
+            <span class="contact-text"><a href="tel:[business_phone]">[business_phone]</a></span>
+          </li>
+          <li><a href="/"><span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+            <span class="contact-text">[business_address]</span></a></li>
+        </ul>
+
+        <h3 class="footer-heading footer-heading-hours">שעות פעילות</h3>
+        <ul class="footer-hours">
+          <li><a href="/"><span class="day">ראשון – חמישי</span><span class="time">08:00 – 20:00</span></a></li>
+          <li><a href="/"><span class="day">שישי</span><span class="time">07:00 – 15:00</span></a></li>
+          <li><a href="/"><span class="day">שבת</span><span class="time closed">סגור</span></a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Social Media -->
+      <div class="footer-col footer-social-col">
+        <h3 class="footer-heading">עקבו אחרינו</h3>
+        <p class="footer-social-blurb">השראה מתוקה, מאחורי הקלעים ועדכונים טריים — בכל הרשתות.</p>
+        <div class="footer-social">
+          
+          
+          
+        </div>
+        <div class="footer-newsletter-note">
+          <i class="fas fa-cookie-bite"></i>
+          <span>כל עוגה — סיפור אחר. בואו נספר את שלכם.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="footer-divider"></div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <div class="footer-container footer-bottom-inner">
+      <p class="footer-copyright">© 2026 העוגות של עומרי. כל הזכויות שמורות.</p>
+      <div class="footer-legal">
+        <a href="/privacy">מדיניות פרטיות</a>
+        <span class="legal-sep" aria-hidden="true">·</span>
+        <a href="/terms">תנאי שימוש</a><span class="separator">|</span>
+            <a href="/return-policy" aria-label="מדיניות החזרות">
+              מדיניות החזרות
+            </a>
+        <span class="legal-sep" aria-hidden="true">·</span>
+        <a href="/accessibility">נגישות</a>
+        <span class="legal-sep" aria-hidden="true">·</span>
+        <a href="https://zappy5.com" target="_blank" class="zappy-attribution">נוצר באמצעות Zappy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <div data-integration="accessibility:toolbar"></div>
+
+    <script src="/script.js"></script>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+
+    <script id="zappy-navbar-scroll-effect">
+    (function(){
+      var nb=document.querySelector('nav.navbar,.navbar:not(.zappy-catalog-menu)');
+      var cm=document.querySelector('.zappy-catalog-menu,#zappy-catalog-menu');
+      if(!nb)return;
+      var fb='rgba(246,238,233,0.85)';
+      var th=60;
+      var rs=getComputedStyle(document.documentElement);
+      var td=rs.getPropertyValue('--text-dark').trim()||'#1a1a1a';
+      var tl=rs.getPropertyValue('--text-light').trim()||'#ffffff';
+      var st=true?td:tl;
+      nb.style.transition='background 0.3s ease,backdrop-filter 0.3s ease,-webkit-backdrop-filter 0.3s ease,box-shadow 0.3s ease';
+      if(cm)cm.style.transition='background 0.3s ease,backdrop-filter 0.3s ease,-webkit-backdrop-filter 0.3s ease';
+      var neSel='a,.navbar-brand,.navbar-brand a,.dropdown-toggle,.mobile-toggle,.phone-header-btn,.mobile-hamburger-btn,.mobile-close-btn,.mobile-submenu-toggle,.nav-link';
+      var skipCls=['cart-link','login-link','nav-search-toggle','search-toggle'];
+      function sTC(c,clr){var els=c.querySelectorAll(neSel);for(var i=0;i<els.length;i++){var sk=false;if(els[i].closest('.sub-menu')||els[i].closest('.dropdown-menu')){sk=true;}for(var j=0;j<skipCls.length;j++){if(els[i].classList.contains(skipCls[j])){sk=true;break;}}if(!sk)els[i].style.setProperty('color',clr,'important');}}
+      function cTC(c){var els=c.querySelectorAll(neSel);for(var i=0;i<els.length;i++){if(els[i].closest('.sub-menu')||els[i].closest('.dropdown-menu'))continue;els[i].style.removeProperty('color');}}
+      function applyScrolled(){
+        nb.classList.add('scrolled');
+        if(window.innerWidth>768){
+          nb.style.setProperty('--frosted-text',st);
+          nb.style.setProperty('background-image','none','important');
+          nb.style.setProperty('background-color',fb,'important');
+          nb.style.backdropFilter='blur(12px)';nb.style.webkitBackdropFilter='blur(12px)';nb.style.boxShadow='0 2px 16px rgba(0,0,0,0.12)';
+          sTC(nb,st);
+        }
+        if(cm){cm.classList.add('scrolled');if(window.innerWidth>768){cm.style.setProperty('background',fb,'important');cm.style.setProperty('backdrop-filter','blur(12px)','important');cm.style.setProperty('-webkit-backdrop-filter','blur(12px)','important');sTC(cm,st);}}
+      }
+      function onS(){
+        if(window._zappyNavNoDarkHero) return;
+        if(window.innerWidth<=768){nb.classList.remove('scrolled');cTC(nb);if(cm){cm.classList.remove('scrolled');cTC(cm);}return;}
+        var y=window.scrollY||window.pageYOffset;
+        if(y>th){
+          nb.classList.add('scrolled');nb.style.setProperty('background-color',fb,'important');nb.style.setProperty('background-image','none','important');
+          nb.style.setProperty('--frosted-text',st);nb.style.backdropFilter='blur(12px)';nb.style.webkitBackdropFilter='blur(12px)';nb.style.boxShadow='0 2px 16px rgba(0,0,0,0.12)';
+          sTC(nb,st);
+          if(cm){cm.classList.add('scrolled');cm.style.setProperty('background',fb,'important');cm.style.setProperty('backdrop-filter','blur(12px)','important');cm.style.setProperty('-webkit-backdrop-filter','blur(12px)','important');sTC(cm,st);}
+        }else{
+          nb.classList.remove('scrolled');nb.style.setProperty('background-color','transparent','important');nb.style.removeProperty('background-image');
+          nb.style.removeProperty('--frosted-text');nb.style.backdropFilter='none';nb.style.webkitBackdropFilter='none';nb.style.boxShadow='none';
+          cTC(nb);
+          if(cm){cm.classList.remove('scrolled');cm.style.setProperty('background','transparent','important');cm.style.setProperty('backdrop-filter','none','important');cm.style.setProperty('-webkit-backdrop-filter','none','important');cTC(cm);}
+        }
+      }
+      function sLum(rv,gv,bv){rv/=255;gv/=255;bv/=255;rv=rv<=0.03928?rv/12.92:Math.pow((rv+0.055)/1.055,2.4);gv=gv<=0.03928?gv/12.92:Math.pow((gv+0.055)/1.055,2.4);bv=bv<=0.03928?bv/12.92:Math.pow((bv+0.055)/1.055,2.4);return 0.2126*rv+0.7152*gv+0.0722*bv;}
+      window.addEventListener('scroll',onS,{passive:true});
+      window.addEventListener('resize',onS,{passive:true});
+      onS();
+      var heroEl=document.querySelector('section[class*="hero"],[data-hero-type],main>section:first-child');
+      var hasDH=false;
+      if(heroEl){var hCs=getComputedStyle(heroEl);var hBI=hCs.backgroundImage;if(hBI&&hBI!=='none'){if(hBI.indexOf('url(')!==-1){var hM2=hCs.backgroundColor.match(/\d+/g);if(hM2&&hM2.length>=3){hasDH=sLum(parseInt(hM2[0]),parseInt(hM2[1]),parseInt(hM2[2]))<0.4;}else{hasDH=true;}}else if(hBI.indexOf('gradient')!==-1){var cM=hBI.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g);if(cM&&cM.length>0){var tLm=0;for(var ci=0;ci<cM.length;ci++){var pts=cM[ci].match(/\d+/g);tLm+=sLum(parseInt(pts[0]),parseInt(pts[1]),parseInt(pts[2]));}hasDH=(tLm/cM.length)<0.4;}else{hasDH=true;}}else{hasDH=true;}}else{var hM=hCs.backgroundColor.match(/\d+/g);if(hM&&hM.length>=3){hasDH=sLum(parseInt(hM[0]),parseInt(hM[1]),parseInt(hM[2]))<0.4;}}}
+      if(!hasDH){window.removeEventListener('scroll',onS);window.removeEventListener('resize',onS);applyScrolled();window._zappyNavNoDarkHero=true;}
+    })();
+    </script>
+</body>
+</html>

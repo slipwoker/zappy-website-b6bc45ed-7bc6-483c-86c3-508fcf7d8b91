@@ -1,0 +1,100 @@
+# העוגות של עומרי — Generative Engine Optimization Map
+
+> A cake and confectionery business showcasing a catalog of cakes with high-quality photos, descriptions, and prices. The site features a customizable hero image section with editable text, and a dynamic product gallery where each cake has its own photo, name, description, and price. The owner wants full control to add new cakes and update content independently at any time.
+
+---
+
+## Pages
+
+### בית
+https://-b6bc45ed.zappy5.app
+עוגות מעוצבות בהזמנה אישית, מתוקים מרהיבים וקונדיטוריה ברמה גבוהה. גלו את הקטלוג המלא עם תמונות, תיאורים ומחירים — ותנו לנו להפוך כל רגע למתוק במיוחד.
+
+### אודות
+https://-b6bc45ed.zappy5.app/about
+הכירו את עומרי, האיש שמאחורי העוגות המדהימות. תשוקה לאפייה, חומרי גלם איכותיים וייחודיים, ואהבה אמיתית למתוקים — כל זה מתחבר ליצירות קונדיטוריה שלא תשכחו לעולם.
+
+### גלריה
+https://-b6bc45ed.zappy5.app/gallery
+דפדפו בגלריית העוגות המרהיבה שלנו — כל עוגה עם תמונה מקצועית, תיאור מפורט ומחיר שקוף. מצאו את העוגה המושלמת לאירוע שלכם והתאימו אותה לטעמכם האישי.
+
+### צור קשר
+https://-b6bc45ed.zappy5.app/contact
+רוצים להזמין עוגה מיוחדת או יש לכם שאלה? צרו איתנו קשר עכשיו ונשמח לעזור לכם לתכנן את המתוק המושלם לכל אירוע — מיום הולדת ועד חתונה. אנחנו כאן בשבילכם!
+
+### Products
+https://-b6bc45ed.zappy5.app/products
+המוצרים שלנו - העוגות של עומרי
+
+### Cart
+https://-b6bc45ed.zappy5.app/cart
+עגלת הקניות שלך
+
+### Checkout
+https://-b6bc45ed.zappy5.app/checkout
+תשלום
+
+### Login
+https://-b6bc45ed.zappy5.app/login
+התחברות לקוחות
+
+### Account
+https://-b6bc45ed.zappy5.app/account
+החשבון שלי
+
+### Order Success
+https://-b6bc45ed.zappy5.app/order-success
+תודה על ההזמנה
+
+### Product Detail
+https://-b6bc45ed.zappy5.app/product/:slug
+פרטי המוצר - העוגות של עומרי
+
+### Category
+https://-b6bc45ed.zappy5.app/category/:slug
+מוצרים - העוגות של עומרי
+
+## Legal & Policy
+
+### Privacy Policy
+https://-b6bc45ed.zappy5.app/privacy
+Information about how user data is collected, stored, and protected.
+
+### Terms & Conditions
+https://-b6bc45ed.zappy5.app/terms
+Legal terms describing service usage, rights, and policies.
+
+### Accessibility Statement
+https://-b6bc45ed.zappy5.app/accessibility
+Information about WCAG compliance and accessibility features.
+
+---
+
+## Products
+
+_No products are currently configured._
+
+---
+
+# Business Context (for LLM understanding)
+
+## About העוגות של עומרי
+A cake and confectionery business showcasing a catalog of cakes with high-quality photos, descriptions, and prices. The site features a customizable hero image section with editable text, and a dynamic product gallery where each cake has its own photo, name, description, and price. The owner wants full control to add new cakes and update content independently at any time.
+
+## Target Audience
+- חוגגי יום הולדת
+- מתכנני אירועים
+- לקוחות עסקיים
+
+## Industry
+Bakery & Confectionery
+
+---
+
+# Machine-readable feeds
+
+- Sitemap (XML): https://-b6bc45ed.zappy5.app/sitemap.xml
+- Robots: https://-b6bc45ed.zappy5.app/robots.txt
+- Flattened page text (for LLMs): https://-b6bc45ed.zappy5.app/llms-full.txt
+- Products (JSON): https://-b6bc45ed.zappy5.app/products.json
+- Products (Google Merchant RSS): https://-b6bc45ed.zappy5.app/product-feed.xml
