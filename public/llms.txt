@@ -7,65 +7,65 @@
 ## Pages
 
 ### בית
-https://-b6bc45ed.zappy5.app
+https://example.com
 עוגות מעוצבות בהזמנה אישית, מתוקים מרהיבים וקונדיטוריה ברמה גבוהה. גלו את הקטלוג המלא עם תמונות, תיאורים ומחירים — ותנו לנו להפוך כל רגע למתוק במיוחד.
 
 ### אודות
-https://-b6bc45ed.zappy5.app/about
+https://example.com/about
 הכירו את עומרי, האיש שמאחורי העוגות המדהימות. תשוקה לאפייה, חומרי גלם איכותיים וייחודיים, ואהבה אמיתית למתוקים — כל זה מתחבר ליצירות קונדיטוריה שלא תשכחו לעולם.
 
 ### גלריה
-https://-b6bc45ed.zappy5.app/gallery
+https://example.com/gallery
 דפדפו בגלריית העוגות המרהיבה שלנו — כל עוגה עם תמונה מקצועית, תיאור מפורט ומחיר שקוף. מצאו את העוגה המושלמת לאירוע שלכם והתאימו אותה לטעמכם האישי.
 
 ### צור קשר
-https://-b6bc45ed.zappy5.app/contact
+https://example.com/contact
 רוצים להזמין עוגה מיוחדת או יש לכם שאלה? צרו איתנו קשר עכשיו ונשמח לעזור לכם לתכנן את המתוק המושלם לכל אירוע — מיום הולדת ועד חתונה. אנחנו כאן בשבילכם!
 
 ### Products
-https://-b6bc45ed.zappy5.app/products
+https://example.com/products
 המוצרים שלנו - העוגות של עומרי
 
 ### Cart
-https://-b6bc45ed.zappy5.app/cart
+https://example.com/cart
 עגלת הקניות שלך
 
 ### Checkout
-https://-b6bc45ed.zappy5.app/checkout
+https://example.com/checkout
 תשלום
 
 ### Login
-https://-b6bc45ed.zappy5.app/login
+https://example.com/login
 התחברות לקוחות
 
 ### Account
-https://-b6bc45ed.zappy5.app/account
+https://example.com/account
 החשבון שלי
 
 ### Order Success
-https://-b6bc45ed.zappy5.app/order-success
+https://example.com/order-success
 תודה על ההזמנה
 
 ### Product Detail
-https://-b6bc45ed.zappy5.app/product/:slug
+https://example.com/product/:slug
 פרטי המוצר - העוגות של עומרי
 
 ### Category
-https://-b6bc45ed.zappy5.app/category/:slug
+https://example.com/category/:slug
 מוצרים - העוגות של עומרי
 
 ## Legal & Policy
 
 ### Privacy Policy
-https://-b6bc45ed.zappy5.app/privacy
+https://example.com/privacy
 Information about how user data is collected, stored, and protected.
 
 ### Terms & Conditions
-https://-b6bc45ed.zappy5.app/terms
+https://example.com/terms
 Legal terms describing service usage, rights, and policies.
 
 ### Accessibility Statement
-https://-b6bc45ed.zappy5.app/accessibility
+https://example.com/accessibility
 Information about WCAG compliance and accessibility features.
 
 ---
@@ -93,8 +93,8 @@ Bakery & Confectionery
 
 # Machine-readable feeds
 
-- Sitemap (XML): https://-b6bc45ed.zappy5.app/sitemap.xml
-- Robots: https://-b6bc45ed.zappy5.app/robots.txt
-- Flattened page text (for LLMs): https://-b6bc45ed.zappy5.app/llms-full.txt
-- Products (JSON): https://-b6bc45ed.zappy5.app/products.json
-- Products (Google Merchant RSS): https://-b6bc45ed.zappy5.app/product-feed.xml
+- Sitemap (XML): https://example.com/sitemap.xml
+- Robots: https://example.com/robots.txt
+- Flattened page text (for LLMs): https://example.com/llms-full.txt
+- Products (JSON): https://example.com/products.json
+- Products (Google Merchant RSS): https://example.com/product-feed.xml
