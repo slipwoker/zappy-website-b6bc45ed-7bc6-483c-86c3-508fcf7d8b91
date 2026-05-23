@@ -550,9 +550,9 @@ Bakery & Confectionery — העוגות של עומרי
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -1132,9 +1132,9 @@ Description: הכירו את עומרי, האיש שמאחורי העוגות ה
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -1790,9 +1790,9 @@ Description: דפדפו בגלריית העוגות המרהיבה שלנו — 
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -2111,6 +2111,7 @@ Description: רוצים להזמין עוגה מיוחדת או יש לכם שא
 
 
 
+
 ## שלחו לנו הודעה
 
 
@@ -2389,9 +2390,9 @@ Description: רוצים להזמין עוגה מיוחדת או יש לכם שא
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -2606,9 +2607,9 @@ Description: המוצרים שלנו - העוגות של עומרי
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -2828,9 +2829,9 @@ Description: עגלת הקניות שלך
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -3090,7 +3091,7 @@ Description: תשלום
 
 
 
-ארבל 12, כוכב יאיר צור יגאל, Israel,                            Star Yair Tzur Yigal                                                                   , ישראל
+ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -3228,9 +3229,9 @@ Description: תשלום
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -3457,9 +3458,9 @@ Description: התחברות לקוחות
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -3691,7 +3692,7 @@ Description: החשבון שלי
 
 
 
-ארבל 12, כוכב יאיר צור יגאל, Israel,                            Star Yair Tzur Yigal                                                                   , ישראל
+ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -3826,9 +3827,9 @@ Description: החשבון שלי
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -4072,9 +4073,9 @@ Description: תודה על ההזמנה
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -4295,10 +4296,10 @@ Description: מדיניות החזרת מוצרים - זכויותיכם להח�
 אימייל: omrigeva7@gmail.com
 
 
-טלפון: 0545223121
+טלפון: +972545223121
 
 
-כתובת: ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+כתובת: ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -4347,9 +4348,9 @@ Description: מדיניות החזרת מוצרים - זכויותיכם להח�
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -4571,9 +4572,9 @@ Description: פרטי המוצר - העוגות של עומרי
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -4819,9 +4820,9 @@ Description: מוצרים - העוגות של עומרי
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -5051,9 +5052,9 @@ Description: מדיניות הפרטיות שלנו - כיצד אנו אוספי
 
 - אימייל: omrigeva7@gmail.com
 
-- טלפון: 0545223121
+- טלפון: +972545223121
 
-- כתובת: ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- כתובת: ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -5109,9 +5110,9 @@ Description: מדיניות הפרטיות שלנו - כיצד אנו אוספי
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -5325,7 +5326,7 @@ Description: הצהרת הנגישות שלנו - מחויבותנו לנגיש�
 
 - אימייל: omrigeva7@gmail.com
 
-- טלפון: 0545223121
+- טלפון: +972545223121
 
 
 
@@ -5384,9 +5385,9 @@ Description: הצהרת הנגישות שלנו - מחויבותנו לנגיש�
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -5623,9 +5624,9 @@ Description: תנאי השימוש באתר - הזכויות והחובות של
 
 - אימייל: omrigeva7@gmail.com
 
-- טלפון: 0545223121
+- טלפון: +972545223121
 
-- כתובת: ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- כתובת: ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
@@ -5678,9 +5679,9 @@ Description: תנאי השימוש באתר - הזכויות והחובות של
 
 - omrigeva7@gmail.com
 
-- 0545223121
+- +972545223121
 
-- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal , ישראל
+- ארבל 12, כוכב יאיר צור יגאל, Israel, Star Yair Tzur Yigal, ישראל
 
 
 
